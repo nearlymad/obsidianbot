@@ -1,0 +1,30 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("09 Archive")'
+    - '!file.inFolder("04 Templates")'
+properties:
+  file.name:
+    displayName: Note
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All notes
+    order:
+      - file.name
+      - type
+      - status
+      - area
+      - updated
+      - file.mtime
+  - type: table
+    name: By status
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - area
+      - updated

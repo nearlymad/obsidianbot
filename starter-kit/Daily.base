@@ -1,0 +1,14 @@
+filters:
+  and:
+    - file.inFolder("01 Daily")
+    - file.ext == "md"
+    - file.name != "Daily Hub"
+properties:
+  file.name:
+    displayName: Day
+views:
+  - type: table
+    name: Daily notes
+    order:
+      - file.name
+      - file.mtime
